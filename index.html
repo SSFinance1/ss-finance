@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SS FINANCE - Loans & Insurance</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: #f4f7fa;
+        color: #333;
+    }
+    header {
+        background: #004aad;
+        color: white;
+        padding: 15px;
+        text-align: center;
+    }
+    header h1 {
+        margin: 0;
+        font-size: 30px;
+    }
+    header p {
+        margin: 5px 0;
+        font-size: 16px;
+    }
+    .contact-bar {
+        background: #003a88;
+        color: white;
+        padding: 8px;
+        text-align: center;
+        font-size: 14px;
+    }
+    .contact-bar a {
+        color: #ffeb3b;
+        text-decoration: none;
+        margin: 0 10px;
+    }
+    nav {
+        background: #004aad;
+        padding: 10px;
+        text-align: center;
+    }
+    nav a {
+        color: white;
+        margin: 0 10px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+    nav a:hover {
+        text-decoration: underline;
+    }
+    .container {
+        width: 90%;
+        max-width: 1100px;
+        margin: auto;
+        padding: 20px 0;
+    }
+    .section-title {
+        text-align: center;
+        font-size: 26px;
+        color: #004aad;
+        margin-bottom: 15px;
+    }
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 15px;
+    }
+    .card {
+        background: white;
+        border-radius: 8px;
+        padding: 15px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+    .card h3 {
+        margin-bottom: 8px;
+        color: #004aad;
+    }
+    .partners img {
+        max-width: 150px;
+        margin: 10px;
+        background: white;
+        padding: 8px;
+        border-radius: 6px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    }
+    footer {
+        background: #004aad;
+        color: white;
+        text-align: center;
+        padding: 15px;
+        margin-top: 30px;
+    }
+    form {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    form input, form select, form textarea, form button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        font-size: 15px;
+    }
+    form button {
+        background: #004aad;
+        color: white;
+        cursor: pointer;
+        font-size: 16px;
+    }
+    form button:hover {
+        background: #003a88;
+    }
+    #emi-result {
+        font-weight: bold;
+        color: green;
+        margin-top: 10px;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>SS FINANCE</h1>
+    <p>We Serve Our Experience | No Service Charges</p>
+</header>
+
+<div class="contact-bar">
+    📞 <a href="tel:+918269280424">+91 8269280424</a> |
+    📧 <a href="mailto:ssfinance2804@gmail.com">ssfinance2804@gmail.com</a>
+</div>
+
+<nav>
+    <a href="#loans">Loans</a>
+    <a href="#insurance">Insurance</a>
+    <a href="#emi">EMI Calculator</a>
+    <a href="#partners">Partners</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<div class="container">
+    <section>
+        <h2 class="section-title">Our Loan Services</h2>
+        <div class="grid" id="loans">
+            <div class="card"><h3>Secured Loans</h3><p>Home Loan, Mortgage Loan, Loan Against Property</p></div>
+            <div class="card"><h3>Unsecured Loans</h3><p>Personal Loan, Business Loan</p></div>
+            <div class="card"><h3>Credit Facilities</h3><p>OD Limit, CC Limit</p></div>
+            <div class="card"><h3>Auto Loans</h3><p>New Car, Used Car, Refinance, BT Top Up</p></div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Our Insurance Plans</h2>
+        <div class="grid" id="insurance">
+            <div class="card"><h3>Term Plan</h3></div>
+            <div class="card"><h3>Pension Plan</h3></div>
+            <div class="card"><h3>Saving Plan</h3></div>
+            <div class="card"><h3>ULIP Plan</h3></div>
+            <div class="card"><h3>Mediclaim</h3></div>
+        </div>
+    </section>
+
+    <section id="emi" style="margin-top:30px;">
+        <h2 class="section-title">EMI Calculator</h2>
+        <form onsubmit="calculateEMI(event)">
+            <input type="number" id="loanAmount" placeholder="Loan Amount (₹)" required>
+            <input type="number" id="interestRate" placeholder="Interest Rate (%)" step="0.01" required>
+            <input type="number" id="tenure" placeholder="Tenure (Months)" required>
+            <button type="submit">Calculate EMI</button>
+            <div id="emi-result"></div>
+        </form>
+    </section>
+
+    <section id="partners">
+        <h2 class="section-title">Our Partners</h2>
+        <h3 style="text-align:center;">Bank Partners</h3>
+        <div class="partners" style="text-align:center;">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Axis_Bank_logo.svg" alt="Axis Bank">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/c/c2/Yes_Bank_logo.svg" alt="Yes Bank">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/1/15/HDFC_Bank_Logo.svg" alt="HDFC Bank">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/d/d6/IDFC_First_Bank_logo.svg" alt="IDFC First Bank">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/f/f5/IDBI_Bank_Logo.svg" alt="IDBI Bank">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/56/Tata_Capital_logo.svg" alt="Tata Capital">
+        </div>
+        <h3 style="text-align:center; margin-top:20px;">Insurance & Aggregator Partners</h3>
+        <div class="partners" style="text-align:center;">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/b/bd/Tata_AIA_logo.png" alt="TATA AIA">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/e/ea/Policybazaar_Logo.svg" alt="Policy Bazaar">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Andromeda_logo.png" alt="Andromeda">
+        </div>
+    </section>
+
+    <section id="contact" style="margin-top:30px;">
+        <h2 class="section-title">Contact Us</h2>
+        <form onsubmit="sendWhatsApp(event)">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="tel" id="phone" placeholder="Phone Number" required>
+            <input type="email" id="email" placeholder="Email Address">
+            <select id="service" required>
+                <option value="">Select Service</option>
+                <option>Home Loan</option>
+                <option>Personal Loan</option>
+                <option>Business Loan</option>
+                <option>Car Loan</option>
+                <option>Insurance Plan</option>
+            </select>
+            <textarea id="message" placeholder="Your Message"></textarea>
+            <button type="submit">Send via WhatsApp</button>
+        </form>
+    </section>
+</div>
+
+<footer>
+    <p>📞 <a href="tel:+918269280424" style="color:white;">+91 8269280424</a> | 
+       📧 <a href="mailto:ssfinance2804@gmail.com" style="color:white;">ssfinance2804@gmail.com</a></p>
+    <p>© 2025 SS FINANCE. All Rights Reserved.</p>
+</footer>
+
+<script>
+function calculateEMI(event) {
+    event.preventDefault();
+    let P = parseFloat(document.getElementById('loanAmount').value);
+    let R = parseFloat(document.getElementById('interestRate').value) / 12 / 100;
+    let N = parseFloat(document.getElementById('tenure').value);
+    let emi = (P * R * Math.pow(1 + R, N)) / (Math.pow(1 + R, N) - 1);
+    if (!isNaN(emi)) {
+        document.getElementById('emi-result').innerText = `Monthly EMI: ₹${emi.toFixed(2)}`;
+    } else {
+        document.getElementById('emi-result').innerText = "Please enter valid details.";
+    }
+}
+
+function sendWhatsApp(event) {
+    event.preventDefault();
+    let name = document.getElementById('name').value;
+    let phone = document.getElementById('phone').value;
+    let email = document.getElementById('email').value;
+    let service = document.getElementById('service').value;
+    let message = document.getElementById('message').value;
+    let text = `Hello, my name is ${name}.%0AService Required: ${service}%0APhone: ${phone}%0AEmail: ${email}%0AMessage: ${message}`;
+    window.open(`https://wa.me/918269280424?text=${text}`, '_blank');
+}
+</script>
+
+</body>
+</html>
